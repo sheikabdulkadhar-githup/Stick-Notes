@@ -48,18 +48,21 @@ class CustomButton extends StatelessWidget {
                   color: AppColors.textLight,
                 ),
               )
-            : Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon),
-                    const SizedBox(width: AppDimensions.spacingXS),
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon),
+                      const SizedBox(width: AppDimensions.spacingXS),
+                    ],
+                    Text(
+                      text,
+                      style: AppTextStyles.button,
+                    ),
                   ],
-                  Text(
-                    text,
-                    style: AppTextStyles.button,
-                  ),
-                ],
+                ),
               ),
       ),
     );
